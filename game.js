@@ -1,5 +1,6 @@
 // ---- Numbers (was config.py) ----
 const CAPACITY = 1000;
+const WORKERS_PER_LEVEL = 5;
 const SAVE_KEY = "tribal-village";
 const BUILDINGS = {
   sawmill:   { label: "Sawmill",   produces: "wood", rate: 600, seconds: 20, cost: { wood: 50, clay: 60, iron: 40 } },
@@ -74,6 +75,28 @@ function upgrade(name) {
   render();
 }
 
+function countPeople() {
+    let levels = 0;
+    for (const level of Object.values(village.levels)) {
+        levels += level;
+    }
+    return levels * WORKERS_PER_LEVEL;
+}
+
+function renderStats() {
+    el("stats").replaceChildren();
+
+    for (const [name, amount] of Object.entries(village.resources)) {
+        addStat(`${name}: ${Math.floor(amount)} / ${CAPACITY}`);
+    }
+    addStat(`people: ${countPeople()}`);
+}
+
+function addStat(text) {
+    const item = document.createElement("li");
+    item.textContent = text;
+    el("stats").append(item);
+}
 // ---- Screen (was app.js) ----
 const el = (id) => document.getElementById(id);
 const buttons = {};
@@ -101,6 +124,8 @@ function render() {
     const cost = upgradeCost(name).map(([res, n]) => `${n} ${res}`).join(", ");
     button.textContent = `${BUILDINGS[name].label} (level ${village.levels[name]}): ${cost}`;
     button.disabled = Boolean(job);
+
+    renderStats()
   }
 }
 

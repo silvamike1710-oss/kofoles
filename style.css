@@ -1,10 +1,13 @@
 /* Colors are variables: change them here and the whole page follows */
 :root {
-  --desktop: #008080;
-  --face: #c0c0c0;
-  --title: #000080;
-  --light: #ffffff;
-  --dark: #404040;
+  --desktop: #344b35;
+  --face: #b79a63;
+  --title: #3f5030;
+  --light: #eadbb7;
+  --dark: #4a3427;
+  --ink: #2b2017;
+  --disabled: #75634d;
+  --focus: #24190f;
 }
 
 /* Width now includes padding and border, which avoids overflow */
@@ -45,11 +48,15 @@ body {
   padding: 0.5rem;
 }
 
-button { font: inherit; color: #000; padding: 0.4rem 0.8rem; cursor: pointer; }
+button { font: inherit; color: var(--ink); padding: 0.4rem 0.8rem; cursor: pointer; }
 button:active:enabled { border-color: var(--dark) var(--light) var(--light) var(--dark); }
-button:disabled { color: #606060; cursor: default; }
-button:focus-visible { outline: 2px dotted #000; outline-offset: -6px; }
+button:disabled { color: var(--disabled); cursor: default; }
+button:focus-visible { outline: 2px dotted var(--focus); outline-offset: -6px; }
 
 /* Stacks the building buttons with space between them */
 #buildings { display: grid; gap: 0.5rem; margin-bottom: 0.5rem; }
 #buildings button { text-align: left; }
+#stats {
+    list-style: none;
+    margin: 0;
+}
