@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Village</title>
+  <!-- VT323 is the pixel font -->
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <!-- Relative paths, so it works under username.github.io/repo/ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="window">
+    <h1 class="titlebar">My Village</h1>
+    <div class="content">
+      <p id="resources" class="sunken"></p>
+      <p id="construction" class="sunken"></p>
+      <div id="buildings"></div>
+      <p id="message" role="status"></p>
+      <button id="reset">Start over</button>
+    </div>
+  </main>
+  <!-- Last, so the elements above exist when it runs -->
+  <script src="game.js"></script>
+</body>
+</html>

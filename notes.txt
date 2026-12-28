@@ -1,0 +1,19 @@
+How to add features later
+
+Almost every feature follows the same path:
+1. config.py : what are its numbers?
+2. game.py : what is the rule?
+3. test_game.py : does the rule work?
+4. db.py : what new data must be saved?
+5. main.py : which route exposes it?
+6. app.js : how does the player use it?
+
+Exercise 1. Change the rates and costs until the game feels good.
+
+Exercise 2. Add a warehouse that raises capacity. Add it to BUILDINGS with "produces":
+None and "base_rate": 0. In add_production, skip buildings that produce nothing, and
+replace CAPACITY with CAPACITY * village["levels"]["warehouse"]. The test village
+will need a warehouse level too.
+Next parts, in order: accounts and several villages, a map with coordinates, troop training,
+then attacks. Attacks need a background worker, because they affect players who may be
+offline.

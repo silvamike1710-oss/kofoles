@@ -1,0 +1,13 @@
+# Virtual environment: large, and rebuilt from requirements.txt
+.venv/
+
+# Files Python and pytest generate on their own
+__pycache__/
+.pytest_cache/
+
+# Secrets, such as a database password, if you add them later
+.env
+
+# Operating system clutter
+.DS_Store
+Thumbs.db
